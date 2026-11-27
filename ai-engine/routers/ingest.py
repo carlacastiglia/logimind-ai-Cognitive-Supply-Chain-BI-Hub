@@ -26,7 +26,7 @@ def _split_text(text: str) -> list[str]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=cfg.chunk_size,
         chunk_overlap=cfg.chunk_overlap,
-        separators=["\n## ", "\n### ", "\n#### ", "\n\n", "\n", ". ", " ", ""],
+        separators=["\n## ", "\n### ", "\n#### ", "\n\n", "\n- ", "\n", ". ", " ", ""],
     )
     return [c.strip() for c in splitter.split_text(text) if c.strip()]
 

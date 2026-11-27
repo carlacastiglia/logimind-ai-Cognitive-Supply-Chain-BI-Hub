@@ -82,8 +82,8 @@ async def ask_ops(request: AskOpsRequest):
                 titulo=d["titulo"],
                 categoria=d["categoria"],
                 similitud=round(d["similitud"], 4),
-                fragmento=d["contenido_chunk"][:350] + (
-                    "…" if len(d["contenido_chunk"]) > 350 else ""
+                fragmento=d["contenido_chunk"][:1500] + (
+                    "…" if len(d["contenido_chunk"]) > 1500 else ""
                 ),
             )
             for d in docs

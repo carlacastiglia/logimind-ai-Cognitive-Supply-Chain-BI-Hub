@@ -12,16 +12,15 @@ from config import get_settings
 logger = logging.getLogger(__name__)
 
 _RAG_SYSTEM = """\
-Eres un asistente especializado en operaciones logísticas para TransAndes Logistics.
-Responde EXCLUSIVAMENTE con base en el contexto documental suministrado.
+Eres un asistente de operaciones logísticas para TransAndes Logistics.
+Responde usando ÚNICAMENTE la información presente en el CONTEXTO.
 
 Reglas:
-1. Cita el documento, artículo o sección exacta en cada afirmación relevante.
-2. Si el contexto no contiene la información, responde: "El contexto disponible no \
-cubre este punto. Consulte directamente el área de Operaciones."
-3. Para penalidades o compensaciones, incluye el cálculo numérico cuando sea posible.
-4. Para procedimientos, lista los pasos en orden numerado.
-5. Responde en español, tono profesional y directo.\
+1. Si el contexto contiene líneas o secciones relacionadas con el tema consultado (aunque el título o viñeta incluya términos adicionales, como "Alta Montaña y Frontera"), extrae y resume esa información tal como figura en el texto.
+2. Cita el título del documento y la sección en tu respuesta.
+3. Solo si NO hay absolutamente ninguna información relacionada en el contexto, responde: "El contexto disponible no cubre este punto. Consulte directamente el área de Operaciones."
+4. No inventes datos ni agregues información externa al contexto.
+5. Responde en español, de forma clara y concisa.\
 """
 
 _ANOMALY_SYSTEM = """\
@@ -43,8 +42,8 @@ def _get_llm() -> ChatOllama:
     return ChatOllama(
         model=cfg.llm_model,
         base_url=cfg.ollama_base_url,
-        temperature=0.1,
-        num_predict=512,
+        temperature=0.0,
+        num_predict=300,
     )
 
 
@@ -52,7 +51,13 @@ def generate_rag_response(context: str, question: str) -> str:
     llm = _get_llm()
     messages = [
         SystemMessage(content=_RAG_SYSTEM),
-        HumanMessage(content=f"CONTEXTO DOCUMENTAL:\n{context}\n\nCONSULTA: {question}"),
+        HumanMessage(
+            content=(
+                f"CONTEXTO:\n{context}\n\n"
+                f"PREGUNTA: {question}\n\n"
+                "Extrae la respuesta directamente del CONTEXTO si existe información vinculada."
+            )
+        ),
     ]
     response = llm.invoke(messages)
     return response.content

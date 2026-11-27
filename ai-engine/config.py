@@ -14,9 +14,9 @@ class Settings(BaseSettings):
     llm_model: str = "llama3.2:1b"
 
     # RAG
-    chunk_size: int = 600
-    chunk_overlap: int = 80
-    rag_k_results: int = 4
+    chunk_size: int = 900
+    chunk_overlap: int = 140
+    rag_k_results: int = 6
 
     # ML
     anomaly_contamination: float = 0.05
