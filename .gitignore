@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Entorno
+.env
+*.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Docker
+*.log
+
+# Data / ML
+*.pkl
+*.joblib
+*.csv
+*.parquet
+
+# Power BI
+*.pbix
+*.pbit
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Binarios temporales
+gh_bin
+/tmp/
