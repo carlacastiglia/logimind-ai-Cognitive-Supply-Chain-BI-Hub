@@ -43,7 +43,8 @@ def _get_llm() -> ChatOllama:
         model=cfg.llm_model,
         base_url=cfg.ollama_base_url,
         temperature=0.0,
-        num_predict=300,
+        num_ctx=4096,
+        num_predict=450,
     )
 
 

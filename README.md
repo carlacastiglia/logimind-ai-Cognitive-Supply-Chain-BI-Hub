@@ -267,7 +267,7 @@ logimind-ai/
 ## 👤 Autor
 
 **Carla Castiglia** — Data & AI Engineer  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://linkedin.com/in/carlacastiglia)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/carla-castiglia-fullstack-developer/)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github)](https://github.com/carlacastiglia)
 
 ---
