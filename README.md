@@ -22,6 +22,34 @@
 
 ---
 
+## Capturas del Tablero
+
+### 1. Resumen Ejecutivo & SLA
+Vista general con KPIs semaforizados, evolución mensual (Volumen vs. OTIF %), ranking de transportistas por desvío presupuestario y narrativa operativa de LogiMind AI.
+
+![Resumen Ejecutivo & SLA](images/resumen_ejecutivo_sla.png)
+
+### 2. Corredores y Centros de Distribución
+Matriz de desempeño por corredor, cuellos de botella por Centro de Distribución y comparativa de Costo por Kg (CLP) vs. cumplimiento OTIF %.
+
+![Corredores y CDs](images/corredores_y_centros_de_distribucion.png)
+
+### 3. Auditoría de Anomalías y Costos (>1.65x)
+Dispersión de costos presupuestados vs. reales, árbol de descomposición de sobrecostos y tabla detallada de envíos críticos con fecha de despacho, motivo de demora y score de anomalía promedio.
+
+![Auditoría de Anomalías](images/auditoria_de_anomalias.png)
+
+<details>
+<summary>Ver ejemplos de filtrado interactivo (2025)</summary>
+
+#### Filtro: 2025 | Andes Freight Ltd. | Alta Montaña
+![Resumen Ejecutivo Filtrado](images/resumen_ejecutivo_sla_2025_altamontania.png)
+
+#### Filtro: 2025 | LogiRápido Express | Interurbano
+![Corredores y CDs Filtrado](images/corredores_y_centros_de_distribucion_2025_interurbano.png)
+
+</details>
+
 ## 🎯 Propuesta de Valor
 
 # LogiMind AI — Cognitive Supply Chain Platform
